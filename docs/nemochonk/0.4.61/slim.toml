@@ -1,0 +1,20 @@
+schema = 1
+
+[package]
+name = "nemochonk"
+version = "0.4.61"
+description = "NemoChonk (nemochonk GGUFs) for Slimference: a plugin engine with hyper-connections, GDP, a latent MoE, DSA and an MTP block"
+
+[[library]]
+library = "lib/libslim_nemochonk.so"
+sha256 = "c60b5964ccee81e74d0623ff2567559e7b96396557f220c10eb3d0fd935a26ca"
+backend = "cpu"
+target = "x86_64-linux"
+engines = ["nemochonk"]
+
+[[library]]
+library = "lib/libslim_nemochonk_cuda.so"
+sha256 = "218342beacd654fe1e71aa6de200f7f0cc01173f30442b9605d26e94d7432c27"
+backend = "cuda"
+target = "x86_64-linux"
+engines = []

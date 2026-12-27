@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "packages",
+  "description": null,
+  "packages": [
+    {
+      "name": "muse-glimmer",
+      "description": "Muse Glimmer 1.5 (muse-glimmer GGUFs) for Slimference: a plugin engine with sliding-window attention, DFlash-2 and vision",
+      "versions": [
+        {
+          "version": "0.1.8",
+          "manifest": "muse-glimmer/0.1.8/slim.toml",
+          "manifest_sha256": "7a2583076ce235766602fd1e95bc3fdfac13f6f511b3dbf1192d11a47481ac35",
+          "requires": {
+            "runtime": "^0.1.0",
+            "plugin_header_sha256": "80b0d33a1790fd9f3291117595bca9959503872252d37bb1c661e712671a80b7",
+            "cuda_archs": [
+              86
+            ]
+          },
+          "download_base": "https://github.com/slimference/packages/releases/download/muse-glimmer-v0.1.8",
+          "download_bytes": 13516240,
+          "backends": [
+            "cpu",
+            "cuda"
+          ],
+          "targets": [
+            "x86_64-linux"
+          ],
+          "formats": [],
+          "engines": [
+            "muse-glimmer"
+          ],
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "name": "nemochonk",
+      "description": "NemoChonk (nemochonk GGUFs) for Slimference: a plugin engine with hyper-connections, GDP, a latent MoE, DSA and an MTP block",
+      "versions": [
+        {
+          "version": "0.4.61",
+          "manifest": "nemochonk/0.4.61/slim.toml",
+          "manifest_sha256": "03d87a3b1aec65104b2b021b13a07d064ad80fd9ef3720140a5c3a1c17489fbf",
+          "requires": {
+            "runtime": "^0.1.0",
+            "plugin_header_sha256": "80b0d33a1790fd9f3291117595bca9959503872252d37bb1c661e712671a80b7",
+            "cuda_archs": [
+              86
+            ]
+          },
+          "download_base": "https://github.com/slimference/packages/releases/download/nemochonk-v0.4.61",
+          "download_bytes": 17813704,
+          "backends": [
+            "cpu",
+            "cuda"
+          ],
+          "targets": [
+            "x86_64-linux"
+          ],
+          "formats": [],
+          "engines": [
+            "nemochonk"
+          ],
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "name": "qwen4",
+      "description": "Qwen 4 (qwen4exp GGUFs) for Slimference: a plugin engine with hyper-connections, Gated DeltaNet and PLE",
+      "versions": [
+        {
+          "version": "0.4.61",
+          "manifest": "qwen4/0.4.61/slim.toml",
+          "manifest_sha256": "ec357a7fbd411db0a10c7a5a44bf56b8a003c257b8fd5f5a41403ff3554ab5ca",
+          "requires": {
+            "runtime": "^0.1.0",
+            "plugin_header_sha256": "80b0d33a1790fd9f3291117595bca9959503872252d37bb1c661e712671a80b7",
+            "cuda_archs": [
+              86
+            ]
+          },
+          "download_base": "https://github.com/slimference/packages/releases/download/qwen4-v0.4.61",
+          "download_bytes": 31419776,
+          "backends": [
+            "cpu",
+            "cuda"
+          ],
+          "targets": [
+            "x86_64-linux"
+          ],
+          "formats": [],
+          "engines": [
+            "qwen4"
+          ],
+          "yanked": false
+        }
+      ]
+    }
+  ]
+}

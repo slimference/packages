@@ -1,0 +1,20 @@
+schema = 1
+
+[package]
+name = "qwen4"
+version = "0.4.61"
+description = "Qwen 4 (qwen4exp GGUFs) for Slimference: a plugin engine with hyper-connections, Gated DeltaNet and PLE"
+
+[[library]]
+library = "lib/libslim_qwen4.so"
+sha256 = "d3d082f440311e9b18fe637af16c7d0117223d9482d6a9b15b3c362f04c9adbc"
+backend = "cpu"
+target = "x86_64-linux"
+engines = ["qwen4"]
+
+[[library]]
+library = "lib/libslim_qwen4_cuda.so"
+sha256 = "bb4810934e71ba219c2cea98273e1fe91b5090be94e59ec45246454a071dcf65"
+backend = "cuda"
+target = "x86_64-linux"
+engines = []
