@@ -1,0 +1,2 @@
+docs/*/*/lib/*.so binary
+docs/*/*/slim.toml -text
