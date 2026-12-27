@@ -1,27 +1,27 @@
 # Slimference packages
 
-[Browse the engine catalog](https://slimference.github.io/packages/) · [Releases](https://github.com/slimference/packages/releases) · [Index](https://slimference.github.io/packages/index.json)
+[Browse files](https://slimference.github.io/packages/) · [Package index](https://slimference.github.io/packages/index.json)
 
-Install one engine or combine several in a compatible Slimference runtime. Packages contain the engine and its CUDA kernels for Linux x86-64. Model weights, runtime images and machine configuration are separate.
+The repository URL is `https://slimference.github.io/packages`. It serves the engine libraries and CUDA kernels directly. The current builds target Linux x86-64 and NVIDIA SM86. Supply your own runtime and model weights.
 
 ## Install
 
-With a Slimference Compose checkout, an existing runtime image and the corresponding GGUF models mounted, run from the directory containing `compose.yaml`:
+In a Slimference Compose project with the runtime image and models available, choose any combination of engines.
 
 ```sh
 docker compose run --rm engine install muse-glimmer qwen4
 docker compose up -d serve
 ```
 
-The installer shows the native code it will install. Only approve sources you trust. Check the generated model paths, device placement and context limits before starting the server. Engine presets target a three-GPU host.
-
-For a standalone package store, use a Slimference CLI with release-asset support:
+To add a package to a standalone Slimference store, register the directory once.
 
 ```sh
 slim repo add official https://slimference.github.io/packages
 slim search glimmer
 slim install muse-glimmer --repo official
 ```
+
+Approve native code only from a source you trust. Check the model paths, device placement and context limits before starting the server. The included presets target three GPUs.
 
 ## Updates
 
@@ -31,12 +31,34 @@ docker compose run --rm engine update qwen4
 docker compose restart serve
 ```
 
-Use `engine install qwen4@0.4.61` for a specific version or `engine rollback qwen4` to restore the previous lock. The server loads the versions selected in `slimference.lock` from local storage.
+Restart when idle. Use `engine install qwen4@0.4.61` to pin a version or `engine rollback qwen4` to return to the previous lock.
 
-## Package layout
+## Repository layout
 
-- `docs/index.json` lists releases, download locations, target platforms, runtime requirements and manifest SHA-256 hashes.
-- `docs/<engine>/<version>/slim.toml` pins the SHA-256 of each library.
-- Each [GitHub Release](https://github.com/slimference/packages/releases) holds the libraries named in its manifest. A new build gets a new version.
+GitHub Pages serves the contents of `docs/` at the repository URL. The same directory works on a static HTTPS server or as a local mirror.
 
-A checksum verifies content against a trusted index. It does not establish that a publisher or native library is safe. Review the selected repository before installing.
+```text
+index.json
+<package>/
+  <version>/
+    slim.toml
+    lib/
+      <native libraries>
+```
+
+* The Slimference schema 1 index records platform and runtime requirements and pins each manifest by SHA-256.
+* Package directories use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Publish a new version for any changed file. Retain earlier versions for existing locks.
+* Library paths are relative to the manifest. Each manifest records the SHA-256 of every library.
+* The HTML pages are optional directory listings. Installers read the JSON and TOML files directly.
+
+## Publish
+
+Copy the complete, verified package directory into `docs/<package>/<version>/`, then run the following with the current Slimference CLI and Python 3.11 or newer.
+
+```sh
+slim --no-packages repo build-index docs --name packages
+python3 directory.py
+git status --short --untracked-files=all
+```
+
+Review the paths and hashes before pushing. Keep `docs/.nojekyll` and use ordinary Git blobs for the libraries. Only distribute authorized public binaries. Never include model weights, private source trees or credentials. For a staged deployment, publish the version directory before changing the index. The site must stay within [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).

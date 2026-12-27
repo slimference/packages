@@ -1,87 +1,25 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find Slimference engines, inspect published checksums and build a Docker Compose or CLI install command.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Engine catalog · Slimference</title>
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="catalog.css">
-  <script src="catalog.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#catalog">Skip to engines</a>
-  <header>
-    <nav class="wrap">
-      <a class="wordmark" href="./"><img src="mark.svg" alt="" width="32" height="32"> Slimference</a>
-      <div class="links">
-        <a href="#guide">Setup</a>
-        <a class="jump" href="#install">Install</a>
-        <a href="https://github.com/slimference/packages/releases">Releases <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/slimference/packages">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-    </nav>
-    <div class="intro wrap">
-      <div>
-        <div class="eyebrow"><span></span> Package registry</div>
-        <h1>Engine catalog</h1>
-        <p>Choose the engines for your Slimference runtime. <br>Install and update each one independently.</p>
-      </div>
-      <img class="stack" src="stack.svg" width="500" height="280" alt="">
-    </div>
-  </header>
-  <main class="wrap" id="catalog">
-    <div class="layout">
-      <section aria-labelledby="browse">
-        <div class="tools">
-          <h2 id="browse">Engines <span class="count" id="count"></span></h2>
-          <label class="search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-            <input type="search" id="search" aria-label="Search engines" placeholder="Search engines" autocomplete="off">
-          </label>
-        </div>
-        <div id="rows" aria-live="polite">
-          <p class="empty">Loading the catalog…</p>
-        </div>
-        <noscript><p>Read the <a href="index.json">package index</a> or browse <a href="https://github.com/slimference/packages/releases">all releases</a>.</p></noscript>
-      </section>
-      <aside aria-labelledby="install">
-        <div class="title"><h2 id="install">Install</h2><button type="button" class="text" id="all" disabled>Select all</button></div>
-        <div class="selection" id="selection"></div>
-        <div class="switch" role="group" aria-label="Install with">
-          <button type="button" aria-pressed="true" id="compose">Docker Compose</button>
-          <button type="button" aria-pressed="false" id="cli">Slim CLI</button>
-        </div>
-        <pre><code id="command">Choose an engine to get started.</code></pre>
-        <button id="copy" type="button" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg>
-          <span>Copy command</span>
-        </button>
-        <p class="note" id="hint">Run from your Slimference Compose directory. Model weights are separate.</p>
-        <p class="feedback" role="status" id="feedback"></p>
-      </aside>
-    </div>
-    <section id="guide">
-      <h2>Setup</h2>
-      <details open>
-        <summary>What do I need?</summary>
-        <p>A compatible Slimference runtime with release downloads, your own GGUF files and a Linux x86-64 host. Review the CUDA builds and runtime requirements under each engine. The Compose presets assume three GPUs. Check model paths and device assignments before serving.</p>
-      </details>
-      <details>
-        <summary>How do I update one engine?</summary>
-        <p>Use <code>docker compose run --rm engine list --check</code> to see compatible versions. Update by name, then restart the server when it is idle. For example, <code>docker compose run --rm engine update qwen4</code> followed by <code>docker compose restart serve</code>. The lockfile keeps other versions in place. Use <code>engine rollback qwen4</code> to restore the previous version.</p>
-      </details>
-      <details>
-        <summary>How are downloads verified?</summary>
-        <p>The <a href="index.json">package index</a> pins the SHA-256 of every release manifest. Each manifest pins its native libraries. Slimference verifies those downloads and checks the libraries again before loading. Only install native code from publishers you trust.</p>
-      </details>
-    </section>
-  </main>
-  <footer class="wrap"><a class="wordmark" href="./"><img src="mark.svg" alt="" width="24" height="24"> Slimference</a><a href="index.json">Package index ↗</a></footer>
-  <dialog id="details" aria-labelledby="detail-name">
-    <form method="dialog"><button class="close" aria-label="Close details">×</button></form>
-    <div id="detail-content"></div>
-  </dialog>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Index of / · Slimference</title>
+<style>
+:root { color-scheme:light dark; font:15px/1.6 ui-monospace,monospace }
+body { max-width:60rem; margin:4vh auto; padding:0 5vw }
+h1 { font-size:1.2rem; overflow-wrap:anywhere }
+table { border-collapse:collapse; width:100% }
+th,td { text-align:left; padding:.42rem 0; border-bottom:1px solid #8885 }
+th:last-child,td:last-child { text-align:right; white-space:nowrap; padding-left:1em }
+a { overflow-wrap:anywhere; text-underline-offset:.18em }
+</style>
+<h1>Index of /</h1>
+<table>
+<thead><tr><th>Name</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><a href="muse-glimmer/">muse-glimmer/</a></td><td>—</td></tr>
+<tr><td><a href="nemochonk/">nemochonk/</a></td><td>—</td></tr>
+<tr><td><a href="qwen4/">qwen4/</a></td><td>—</td></tr>
+<tr><td><a href="index.json">index.json</a></td><td>2,864 B</td></tr>
+</tbody>
+</table>
 </html>
