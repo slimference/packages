@@ -1,0 +1,9 @@
+*.so
+*.dll
+*.dylib
+*.gguf
+*.safetensors
+.env*
+*.pem
+*.key
+.DS_Store
